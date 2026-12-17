@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bucket Storage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Bucket Storage</h1>
+    <button class="btn primary" id="newBucket">Buat bucket</button>
+    <nav id="buckets" aria-label="Daftar bucket"></nav>
+    <div class="foot" id="foot"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<dialog id="dlg">
+  <form id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <input id="dlgIn" autocomplete="off" aria-label="Nama">
+    <p class="err" id="dlgErr" role="alert"></p>
+    <div class="acts"><button type="button" class="btn" id="dlgCancel">Batal</button><button class="btn primary">Simpan</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
