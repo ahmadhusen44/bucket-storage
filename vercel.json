@@ -1,6 +1,6 @@
 {
   "framework": null,
+  "installCommand": "npm install",
   "buildCommand": null,
-  "installCommand": null,
   "outputDirectory": "public"
 }

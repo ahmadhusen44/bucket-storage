@@ -1,8 +1,8 @@
 {
   "name": "bucket-storage",
-  "version": "1.0.0",
-  "description": "Simulasi Bucket Storage berbasis web - UAS Cloud Computing",
+  "version": "2.0.0",
+  "description": "Bucket Storage berbasis cloud (Vercel Blob) - UAS Cloud Computing",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "dependencies": { "express": "^4.19.2" }
+  "dependencies": { "@vercel/blob": "^2.0.0", "express": "^4.19.2" }
 }

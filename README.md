@@ -1,13 +1,16 @@
 # Bucket Storage (UAS Cloud Computing)
 
+Penyimpanan berbasis cloud: file disimpan di **Vercel Blob**, diakses lewat API serverless.
+
 Struktur:
-- `public/` : frontend (index.html, style.css, app.js). Data disimpan di IndexedDB browser.
-- `server.js` + `package.json` : backend web server (Express) untuk hosting di VPS/Node.
-- `vercel.json` : konfigurasi deploy Vercel (output directory `public`).
+- `public/` : frontend (index.html, style.css, app.js).
+- `api/files.js` : backend serverless (GET daftar, POST unggah, DELETE hapus) ke Vercel Blob.
+- `vercel.json`, `package.json` : konfigurasi deploy dan dependensi (@vercel/blob).
+- `server.js` : server Express untuk menyajikan frontend secara lokal (fitur penyimpanan cloud memerlukan Vercel).
 
-Jalankan lokal: `npm install && npm start` lalu buka http://localhost:3000
+Deploy (Vercel):
+1. Push ke GitHub, impor di Vercel (Framework: Other).
+2. Dashboard Vercel > Storage > Create > Blob > akses Public > hubungkan ke project.
+3. Redeploy agar variabel lingkungan BLOB terbaca.
 
-Deploy:
-- Vercel: impor repo/folder, framework "Other", output directory `public`.
-- Cloudflare Pages: build command kosong, output directory `public`.
-- VPS (Sumopod/Compute Engine/ECS): unggah folder, `npm install`, `npm start` (atau PM2 + Nginx reverse proxy ke port 3000).
+Batas: ukuran file maks 4 MB per unggahan (batas body Vercel Function).
